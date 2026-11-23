@@ -6,7 +6,7 @@
 
 In poker, a "tell" is a small behavior that gives away a hidden hand. A stolen card or a mule account gives off tells too: odd timing, odd amounts, a sudden change in rhythm. Tells tests whether a time series foundation model (TSFM), a model pretrained on millions of time series, can read those tells from an account's history and add value on top of the checklist-plus-tree-model approach banks use today.
 
-> **Status (2026-11-18): complete.** The honest-exam toolkit (the Cleanroom, released as `cleanroom-v0.1`, extended for the sibling projects in `cleanroom-v0.2`), the contestants, the label-permutation control, SHAP explanations, the report generator, and the agent's tools, loop, and critic are built and tested (292 tests). Three sealed tests are done, each scored once under its lock; releases are tagged `v0.1` and `v0.2`. The owner's remaining manual steps (a live agent run, the Kaggle checksum comparison, a terminal recording) each have one command in [`docs/runbook.md`](docs/runbook.md).
+> **Status (2026-11-22): complete.** The honest-exam toolkit (the Cleanroom, released as `cleanroom-v0.1`, extended for the sibling projects in `cleanroom-v0.2`), the contestants, the label-permutation control, SHAP explanations, the report generator, and the agent's tools, loop, and critic are built and tested (292 tests). Three sealed tests are done, each scored once under its lock; releases are tagged `v0.1` and `v0.2`. One live agent run was made on 2026-11-22; its Critic rejected the draft, and both are kept in `docs/agent-live-run/`. Two optional owner steps remain (the Kaggle checksum comparison and a terminal recording), each one command in [`docs/runbook.md`](docs/runbook.md).
 
 ## Results at a glance
 
@@ -225,7 +225,7 @@ The short list. The full register, with what was done about each, is in [`docs/m
 - The gaps (90 days for cards, 1 day for laundering) are assumptions about label delay.
 - Contestant B has no graph features, so it is weaker than the best published AMLWorld models. It does have money-movement red flags, so it is a fair baseline, not a strawman.
 - The AMLWorld copy is a mirror whose counts match the paper; the comparison with the official Kaggle checksum is still to do (one command, in [`docs/runbook.md`](docs/runbook.md)).
-- This is not a production system. The agent planned for later runs experiments and drafts reports; it never decides who is fraudulent.
+- This is not a production system. The agent runs experiments and drafts reports (one live run so far, rejected by its Critic); it never decides who is fraudulent.
 
 ## Quickstart
 
@@ -247,7 +247,7 @@ On a laptop CPU the small run took 7 to 10 minutes with the TTM embedding cache 
 |---|---|
 | [`docs/explain-the-project.md`](docs/explain-the-project.md) | **The project as a story: every step, why, what it caused, and how to explain it in an interview.** Read this first |
 | [`docs/findings.md`](docs/findings.md) | Findings and limits: what worked, what did not, what could not be tested, next steps |
-| [`docs/runbook.md`](docs/runbook.md) | The owner's remaining manual steps, one command each: live agent run, Kaggle checksum comparison, terminal recording |
+| [`docs/runbook.md`](docs/runbook.md) | The owner's manual steps, one command each: live agent run (done 2026-11-22), Kaggle checksum comparison, terminal recording |
 | [`docs/v2-plan.md`](docs/v2-plan.md) | Pre-registered plan for v0.2: two variants, fresh sealed test on AMLWorld LI-Small, success rule fixed in advance |
 | [`docs/methodology.md`](docs/methodology.md) | **Every choice: what, why, what else was considered, limitation.** Start here to understand the project |
 | [`docs/decisions.md`](docs/decisions.md) | Dated diary of what was built and why, in plain English with analogies |
@@ -271,7 +271,7 @@ On a laptop CPU the small run took 7 to 10 minutes with the TTM embedding cache 
 | 3. Lock, luck checks, canary, Cleanroom v0.1 | 9 to 11 | Done |
 | 4. TSFM contestants | 12 to 17 | Done (validation) |
 | 5. Controls, explainability, cost | 18 to 20 | Done |
-| 6. Agent harness | 21 to 25 | Built; a live run needs an API key (`docs/runbook.md`) |
+| 6. Agent harness | 21 to 25 | Done; one live run (2026-11-22), Critic rejected the draft (`docs/agent-live-run/`) |
 | 7. Seal, test, findings, write-up | 26 to 30 | Both sealed tests done; findings written |
 | v0.2. Pre-registered follow-up on fresh data | | Done: sealed LI-Small test scored once; Chronos-Bolt variant +3.2 points (Holm p 0.016), TTM recent no gain |
 
