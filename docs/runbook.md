@@ -20,7 +20,7 @@ uv run tells agent "On the TabFormer sample, does adding TTM help the bank-style
 - It runs on the validation period only. The agent cannot touch a test period unless `--allow-test` is given; do not give it.
 - It stops after 10 tool calls (`--max-tool-calls`). Each question costs money at Opus 5.5 prices (see the Claude API pricing page).
 - Output: `artifacts/agent_report.md` (the draft report) and `artifacts/agent_live_cassette.json` (the recorded conversation, which replays for free with the same command minus `--record`). The command exits with 0 if the Critic passed and 1 if it rejected a claim; both are results worth keeping.
-- Afterwards: add one dated note to `docs/decisions.md` and a sentence to `docs/explain-the-project.md` Step 26 saying a live run was made and what the Critic said. Copy no number by hand; point to the report file.
+- Afterwards: add one dated note to `docs/decisions.md` and a sentence to `docs/explain-the-project.md` Step 26 saying a live run was made and what the Critic said. Copy no number by hand; point to the report file. Done 2026-11-22: the report and recording are kept in `docs/agent-live-run/`.
 
 ## 2. Compare the AMLWorld mirror with the official Kaggle file (needs a free Kaggle account)
 

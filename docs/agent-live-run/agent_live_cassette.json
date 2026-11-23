@@ -1,0 +1,79 @@
+[
+  {
+    "request_digest": "544f7fa6d0c9351082346c999701f02763dc2f81aa14c9bcf84eda061c43559a",
+    "response": {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "signature": "CAQSpwcKEAgUGAI4AUIIdGhpbmtpbmcSDDENVPwtvk0EHAtGnBoMiTd/6q5hVd/g0ZMJIjAeP65DDzd3FComOIhWtOIVYDCuyfvbntubDHRaBUW1au6keROFNnE7ld4dz9p4BEoqxAZcfVOcEldmTUyZNS3BSPfWR9eAVOJOfat4XYausiFRlpT4aayO0pLSjY8Jq//7G6HSBS1kCwpvp2sDdGBUNBHX07+kpoOQUIflvfMfO+uRbqi7HafuRI1hBGRd/ZTvl3NYF0Yy9+ekr6atkvaPgx+H3L0yfQ2RYM0UFEWi9I4VGHBjXfFnG03Ec1Ndt3HgyAG9Xy3/PCX+VXXlGaNaf+gH3EWVldRaUbY/YM+oM2JOmEFrCsfARvg3oEOPmqoIX7quAVds57kbwkney88AR81qzX0E31fY7+ljM/gGQbO0SgzsfCfhEhn4R69ZBK+zOlUZPsJljtWB/sfdBdQgv0taWg5klqxeQEkdVLRvpbLdREwTjNRom6YKl/uXHekqyqaSIs/d8IfYBXF/OXvhtDoQdlP3zITVXXSB19ocyfksXr6N1OtQoKCHMI8pixYsoMssNYExvpZ/kmxRPyD5eTNlCB7GDhPLLMFPcKh9yMcmJ1SvB8IAPASTVpks4E5OmJMapzaruS+sw6KQjXZHfxollr60/0tMqyFRmj+zChrJdY9EIzpz0YDGxNvc2RiRP0gtkRDEIKqLFL7HXFJk3OcbWX77Aon2Zixk324cSlleji7Bn+/thRdtvqFwWGr7+PL62Kqk8KUm4p391V0qy7uUQqFh1dUa5GkuPptV5NlKD3cjPr7+9GVGhXWsE/EWiaL17E++IxwiNqmbSBRP+n+uDYSgqH8HjGT0Na6LagPCfJSSMpd/nY4EiKbEAMmFQopkXDVDa7b+w2uQ8zmDNEX9R1dMNkA/mDxkbAg6SXgLTlBY+1IB/bMMJXOW1W0fnb3L4lzkoAnW2OALtRa3TyLYRBviLhUDAiVr7I1PbYMfSk9pUg+kIohdZ/Y0m9XB66ARmnjUE3rJG2HIv5JjtLhTmboAZpJQzReWxzN4QAAy/MRfHJItZ3mePJBrCaQ6hfIbEbi1C0DQmeqlKyUKql9tRxGzoRWfIoawdHQ+AReimV37iBGBIqWKBKuv1qD6RTbUFmCkJBN/GYjKhcHX8NIYvrjmDjNo2Ys4favE5RNtf3QWLJs3fUABr71MDGb2dzgUrzzV7YuniJqRWm5H+BhnGdbh1BgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "I'll check for an existing TabFormer run before starting a new one.",
+          "type": "text"
+        },
+        {
+          "id": "toolu_017tEkNPC4Ahi5Ks9tYcrrNT",
+          "input": {
+            "run_id": "tabformer"
+          },
+          "name": "load_results",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "model": "claude-opus-5-5"
+    }
+  },
+  {
+    "request_digest": "de6643d88d4a059fc28eedc311e7a1664defd7ca1115cdcf341b1605eb24f71a",
+    "response": {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "signature": "CAQS7QUKEAgUGAI4AUIIdGhpbmtpbmcSDAIspFcAskuCW2YFlBoMKv5waNSeUoZzvJBgIjChpwzuYKWZUbpsO6pk7KC979aPy8XgLCsW8+tzbb+2sbQptbh9j0tVlpJ4wgsV7YIqigVhqlH9BMUVSUrbrS2Us2fOKCbqcjpjJYWP4xVbGJ/bE0UPGDS4+7IrOyhGbxWcW4CC4glqEQmQJ+6tuQtrXsNSC6JL233++uCqY+9ENV2iTRMOuRWQj8pe94hTvxIm1oq2IS+Stmq6pUJwHScYBtLU+v7takkywIwg3YtsmpaqlDhPxaHO7pbAVxIjqLT/AdRoe1b4NhN/HMosVg7ZlUznvQrRkp9z3fvANzdWYmVwXz5uxm4Ze2NLHXPkohEoa//2oWYmqFziFN2nyH00fecbpoChcrtEkm65MEEzjzYB0ertbuCFRY78j6t3fKvTG725oVk2rWR5mTnJC2VilEdqWJCqwFbo+1h0rMMXtKDWFzznxVXJnOb9JWkKjYQ20ApmG0+8KRQopEQrB96Qt/yJP/xvKqXcYi/vF8HMv5nvomF8j2JwFJT7EG8SCB0zIZc52yYbuh29o4IX4qamdsmvhwtF1emNDj8ScpdIE9nZK4ShtdrH9Rqt4tPFdiT8gEFSp9STFI73WvKDRMD43CX3+hAPyZ7heLbL5R3jxZAxFFk2fOdpk2F5YbHvQop027LouE3pg10PHBRPIXIyHRCj+MRRb5xKuvseCT9OJzsBJ8I49JiO4Fo2WMH5H/gW9NO3ysesP8ba6LYNHPJhsFL0bkxiXBakcx4Yu6yXwzQm9rxl+4z81LjPKo6epMbPUH1ud0aP+QCgSxMDnhS2qV4IOR13zo2jMnewGH2/IAOlIfiA1wtmAu/VENhBb4z3eX1CixUWN0KbmAa7w8A7xiLqGSWN8Uwww0SfsfayEfx4x7ws2XVG/wn/SOTKDu8U1tJV+1UoZL4JmxLRDNAsIUGEJoKPIIRlkhuzQhgB",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "I couldn't find an existing run under that name, so I'll start the TabFormer config on the validation period.",
+          "type": "text"
+        },
+        {
+          "id": "toolu_01R8tjCxWJXuxqvxvxAMXCqk",
+          "input": {
+            "config": "tabformer",
+            "part": "valid"
+          },
+          "name": "run_experiment",
+          "type": "tool_use",
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ],
+      "model": "claude-opus-5-5"
+    }
+  },
+  {
+    "request_digest": "2c22439a3fecf2edaf9c2e5c675f87d85d79dca77edbfd92c0fddc8713043f2f",
+    "response": {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "signature": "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",
+          "thinking": "",
+          "type": "thinking"
+        },
+        {
+          "text": "**No: on the TabFormer validation period, adding TTM to the bank-style model did not clearly help at the headline budget.**\n\nI couldn't find an existing TabFormer run to load, so I ran the `tabformer` config on the validation period. The run is `20261122T025016Z_tabformer_valid_701e5f22_8b098a`. The headline metric is first_day_recall at the headline budget, and each model is compared against B_checklist_lgbm (the bank-style model alone).\n\n**What the run shows**\n- **Bank-style model plus TTM (D_checklist_tsfm_ttm) vs. the bank-style model alone (B_checklist_lgbm):** D's headline is a bit higher than B's in the raw numbers. However, the confidence interval for the difference (`ci_low` to `ci_high`) includes zero, and the p-value (`p_value`, `p_holm`) is not significant. I'm calling this **no clear difference**. Precision and recall at the headline budget are also close for D and B, and so are `case_pr_auc` and `transaction_pr_auc`. TTM features make up only a small part of D's model (`tsfm_share_of_attribution`), and its top features are almost all the same ones B uses.\n- **TTM features alone (C_tsfm_only_ttm):** clearly **worse** than B. The interval for the difference is entirely below zero and the Holm-adjusted p-value is significant. On their own, TTM features don't come close to the bank-style features.\n- **Amount-only baseline (A_lazy_amount):** clearly **worse** than B, as expected.\n\n**What needs caution**\n- **The shuffled-label check failed, and this matters most.** A copy of the reference model trained on labels shuffled within each training day should score about the same as random review. Instead it scored above random: `permuted_headline` is above `random_headline`, the interval excludes zero, and `consistent_with_chance` is false. This means something other than the real labels (perhaps day-level patterns or feature artefacts) is helping all the models. Until that's explained, I'd treat all the headline levels as possibly inflated. The leak checks did pass (`canary.ok`), so it isn't an obvious look-ahead leak.\n- **Short-history accounts can't be judged.** D and C look better than B for accounts with short histories, but there are very few such cases (`by_history.short_history.n_first_positive_cases`), so that's noise, not evidence.\n- **Other budgets weren't formally tested.** The run only reports confidence intervals at the headline budget. The `by_budget` values elsewhere show D and B close together, but that is untested.\n\n**What I didn't test**\n- The sealed test period. Everything here is validation only.\n- Other foundation models besides TTM, or other TTM settings (context length, PCA size).\n- Repeat runs with different random seeds.\n- Why the shuffled-label check failed.\n\n{\"runs\": [\"20261122T025016Z_tabformer_valid_701e5f22_8b098a\"], \"claims\": [{\"contestant\": \"D_checklist_tsfm_ttm\", \"metric\": \"first_day_recall\", \"run_id\": \"20261122T025016Z_tabformer_valid_701e5f22_8b098a\", \"direction\": \"no clear difference\"}, {\"contestant\": \"C_tsfm_only_ttm\", \"metric\": \"first_day_recall\", \"run_id\": \"20261122T025016Z_tabformer_valid_701e5f22_8b098a\", \"direction\": \"worse\"}, {\"contestant\": \"A_lazy_amount\", \"metric\": \"first_day_recall\", \"run_id\": \"20261122T025016Z_tabformer_valid_701e5f22_8b098a\", \"direction\": \"worse\"}]}",
+          "type": "text"
+        }
+      ],
+      "model": "claude-opus-5-5"
+    }
+  }
+]

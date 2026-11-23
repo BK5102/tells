@@ -274,6 +274,7 @@ Where to point people: `docs/findings.md` (the full write-up), `docs/analysis/am
 - **Why a loop I own:** every call must pass my allow-list and every exchange must be recordable for free, repeatable tests.
 - **Why no numbers from the model:** language models can invent numbers; numbers come only from files.
 - **How to say it:** "The agent can plan and run experiments (tested offline with a recorded conversation so far), but it cannot read raw data, cannot open the sealed test without the lock, and cannot type a number. A checker rejects any claim the data does not support."
+- **The first live run (2026-11-22):** one real run on the TabFormer validation period, kept in `docs/agent-live-run/`. The Critic rejected the draft. The model had written the word "zero" (spelled-out numbers count as typed), and the label-permutation control failed, the known TabFormer issue of M42 and L24, which the model itself flagged as the main caution. Its claim directions all passed. I kept the rule strict and kept the rejection as a result.
 
 ### Step 27. An independent code review and docs audit before release
 
