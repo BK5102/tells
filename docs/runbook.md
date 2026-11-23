@@ -1,6 +1,6 @@
-# Owner runbook: the three remaining manual steps
+# Owner runbook: the three manual steps
 
-Tells v0.1 and v0.2 are finished. Three steps were deferred because they need something only the owner has: an Anthropic API key, a Kaggle account, or a person at the keyboard. Each one below is ready to run with one documented command. None of them scores a sealed test period or changes a result, a lock, or a sealed config.
+Tells v0.1 and v0.2 are finished. Three steps were deferred because they need something only the owner has: an Anthropic API key, a Kaggle account, or a person at the keyboard. Each one below is ready to run with one documented command. The live agent run was done on 2026-11-22 (`docs/agent-live-run/`); the other two are optional. None of them scores a sealed test period or changes a result, a lock, or a sealed config.
 
 Run everything from the repo root in Git Bash (Windows), or any bash shell. First install everything once:
 
