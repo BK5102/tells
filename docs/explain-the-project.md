@@ -388,6 +388,14 @@ The full plan is in `docs/v2-plan.md`. It was written and fixed on 2026-11-17, b
 - **Cause and effect:** the siblings can now be graded by the same exam board as Tells, including on forecasts and alarms that Tells never needed.
 - **How to say it:** "I extended the shared exam toolkit for my two sibling projects, and a simulation in its tests caught that the textbook variance choice would have made one of the new tests too eager to declare a winner."
 
+### Step 35. A second AI reviews the split code
+
+- **What I did:** had Grok, a different company's AI, review the time-split code read-only, then had each of its six claims checked. Three pointed to two real gaps in the safety check, two were wrong, and one described design choices I kept. The check now rejects any row outside its own time window, and a negative gap is refused.
+- **Why:** a reviewer that did not write the code can see what the author missed, but its claims can be wrong, so a claim counts only once a failing test proves it (methodology M13).
+- **What else I considered:** accepting all six suggestions, which would have "fixed" two things that were already correct; making the gap setting required, left as is because every config sets it.
+- **Cause and effect:** no published result changes, because Tells places rows by date and checks them right away. The fix protects other code, such as the sibling projects, that might move rows before checking.
+- **How to say it:** "I had a second AI attack my split code, and I treated its findings as claims, not facts. Three of six held up, pointing to two real gaps, and both were fixed with tests that failed first."
+
 ---
 
 ## Part 9. Every tool and framework, and why
@@ -402,7 +410,7 @@ The full plan is in `docs/v2-plan.md`. It was written and fixed on 2026-11-17, b
 | PyTorch (CPU build) | Runs the TSFMs | Required by both TSFM packages; CPU wheels are smaller and no GPU is available |
 | chronos-forecasting | Chronos-2 | Amazon's official package, with an official embedding API |
 | granite-tsfm | TTM r2 | IBM's official package for TTM |
-| pytest | 292 tests | Standard; supports skipping data-dependent tests in CI |
+| pytest | 299 tests | Standard; supports skipping data-dependent tests in CI |
 | ruff | Lint and formatting | One fast tool for both |
 | GitHub Actions | CI on Python 3.11 and 3.12 | Free for the repo; every push is tested |
 | Anthropic Python SDK | The agent's model calls | Official SDK for Claude; optional install so the rest needs no key |
@@ -436,7 +444,7 @@ The full plan is in `docs/v2-plan.md`. It was written and fixed on 2026-11-17, b
 
 **"Why did your baseline drop from 90% to 30%?"** On TabFormer at a 0.5% budget, B caught 90.1% in 2016 and 29.9% in April 2017 to 2019. It was trained through September 2015 and never updated, so it went stale as fraud patterns drifted; the test also covers a different set of fraud cases, so staleness is the likely main cause, not a measured one. That is why banks retrain, and a rolling retrain under a new sealed plan is my next step.
 
-**"How do you know your own code did not have bugs?"** Four layers. 292 automated tests (187 at the v0.1 code review), including tests against hand-worked answers. Planted bugs, to prove the leak checks catch them (Steps 11 and 12). An independent code review before release, which found seven gaps (Step 27). And a regression test for every fix, which failed on the old code before it passed on the new. That does not prove zero bugs; it means each kind of bug I could think of has a test that would catch it.
+**"How do you know your own code did not have bugs?"** Four layers. 299 automated tests (187 at the v0.1 code review), including tests against hand-worked answers. Planted bugs, to prove the leak checks catch them (Steps 11 and 12). An independent code review before release, which found seven gaps (Step 27). And a regression test for every fix, which failed on the old code before it passed on the new. That does not prove zero bugs; it means each kind of bug I could think of has a test that would catch it.
 
 **"What went wrong?"** My first TSFM result was negative because of a dataset shift and a scaling mistake; my first confidence intervals were biased; my first headline counted known-bad accounts; my first canary had a blind spot. Each was found by a check, fixed, tested, and documented.
 

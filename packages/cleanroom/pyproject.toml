@@ -1,6 +1,6 @@
 [project]
 name = "cleanroom"
-version = "0.2.0"
+version = "0.3.0"
 description = "A domain-neutral toolkit for honest time-ordered model evaluation: splits, sealed-envelope lock, sealed runs, answer-key vault, metrics, forecast scores, bootstrap, canary."
 readme = "README.md"
 requires-python = ">=3.11"

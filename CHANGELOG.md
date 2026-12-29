@@ -4,6 +4,7 @@ All notable changes to Tells. The shared Cleanroom package has its own changelog
 
 ## Unreleased
 
+- Cleanroom 0.3.0 (not tagged yet): `Split.check` rejects rows outside their own window, and `Split` rejects a negative `min_gap`. Found by an outside review by Grok, proven with failing tests. No published result changes.
 - `docs/runbook.md`: the owner's three remaining manual steps (live agent run, Kaggle checksum comparison, terminal recording), one command each.
 - `scripts/verify_checksums.py`: compares local data, another copy (such as the official Kaggle file), or a pasted checksum with `data/checksums.sha256`.
 - `scripts/demo.sh`: a short showcase for a terminal recording.

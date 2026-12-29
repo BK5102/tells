@@ -6,7 +6,7 @@
 
 In poker, a "tell" is a small behavior that gives away a hidden hand. A stolen card or a mule account gives off tells too: odd timing, odd amounts, a sudden change in rhythm. Tells tests whether a time series foundation model (TSFM), a model pretrained on millions of time series, can read those tells from an account's history and add value on top of the checklist-plus-tree-model approach banks use today.
 
-> **Status (2026-11-22): complete.** The honest-exam toolkit (the Cleanroom, released as `cleanroom-v0.1`, extended for the sibling projects in `cleanroom-v0.2`), the contestants, the label-permutation control, SHAP explanations, the report generator, and the agent's tools, loop, and critic are built and tested (292 tests). Three sealed tests are done, each scored once under its lock; releases are tagged `v0.1` and `v0.2`. One live agent run was made on 2026-11-22; its Critic rejected the draft, and both are kept in `docs/agent-live-run/`. Two optional owner steps remain (the Kaggle checksum comparison and a terminal recording), each one command in [`docs/runbook.md`](docs/runbook.md).
+> **Status (2026-11-22): complete.** The honest-exam toolkit (the Cleanroom, released as `cleanroom-v0.1`, extended for the sibling projects in `cleanroom-v0.2`), the contestants, the label-permutation control, SHAP explanations, the report generator, and the agent's tools, loop, and critic are built and tested (299 tests). Three sealed tests are done, each scored once under its lock; releases are tagged `v0.1` and `v0.2`. One live agent run was made on 2026-11-22; its Critic rejected the draft, and both are kept in `docs/agent-live-run/`. On 2026-12-28 the time-split code was improved after an [outside review by Grok](#improved-with-an-outside-review-by-grok). Two optional owner steps remain (the Kaggle checksum comparison and a terminal recording), each one command in [`docs/runbook.md`](docs/runbook.md).
 
 ## Results at a glance
 
@@ -215,6 +215,19 @@ These are the moments that made the evaluation more trustworthy:
 7. **A first TSFM result that came from two problems, not from the model.** The first TTM run made the bank-style model worse on AMLWorld. Two causes: PCA on raw embedding numbers was dominated by a few numbers on a huge scale, and AMLWorld's training days hold almost only brand-new accounts (9.3% with 16 or more earlier events) while the validation day is half established accounts (48.4%). Embeddings are now standardized before PCA, every run reports this history mix, and the first run is kept and counted.
 8. **A flaky CI test.** Two runs starting in the same second shared a folder on fast CI machines. Run folders now get a unique suffix and still refuse to overwrite.
 9. **A control that did not look like chance.** On TabFormer validation, the bank-style model retrained on labels shuffled within each day caught 5.9% of newly bad cards against 0.1% for random ranking (+5.8 points [+4.0, +7.8]). Shuffling within a day keeps each day's fraud rate, which a model might still learn from. The same control on the TabFormer sealed test was consistent with chance. A follow-up control that shuffles across all days is in [`docs/analysis/tabformer-shuffle-scope-control.md`](docs/analysis/tabformer-shuffle-scope-control.md). Outcome: not a leak. The excess at 0.1% fell to +1.5 and +0.9 points (two seeds), and a model trained on labels shuffled across all days has no label information, so the rest comes from the features: busier account-days get higher maximum scores even under noise, and a tree fitted to noise still flags unusual transactions, which TabFormer fraud tends to be. The lesson is that a constant score is too weak a stand-in for chance on this kind of data (methodology M42).
+
+## Improved with an outside review by Grok
+
+We used Grok, xAI's coding assistant, to improve this project. On 2026-12-28 it did a read-only review of the time-split code (`packages/cleanroom/src/cleanroom/split.py`). Grok did not edit any files: its findings were treated as claims, and Claude Code tested each one before writing a fix.
+
+| Grok's claim | Outcome |
+|---|---|
+| The split check misses rows outside their own time window (2 claims, one a special case of the other) | Real. Fixed: `Split.check` now rejects them |
+| A negative gap switches off the minimum-gap check | Real. Fixed: `Split` now refuses it. The same claim also noted that a missing gap setting is read as 0, which stays as is because every config sets it |
+| End dates are left out of a window; training cannot start on the first test origin | Wrong (2 claims). Both are intended behavior |
+| Rolling splits default to no gap and can overlap | True but a design choice, and Tells does not use rolling splits. Unchanged |
+
+Tests for both fixes failed on the old code and pass on the new code. **No published result changes:** Tells places rows by date and checks them right away, and every config has a positive gap. All six configs also pass the stricter check on the prepared data. Details: [`docs/decisions.md`](docs/decisions.md).
 
 ## Limitations
 
