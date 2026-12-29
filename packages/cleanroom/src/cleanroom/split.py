@@ -82,6 +82,8 @@ class Split:
     min_gap: timedelta = field(default=timedelta(0))
 
     def __post_init__(self) -> None:
+        if self.min_gap < timedelta(0):
+            raise SplitError(f"min_gap must not be negative, got {self.min_gap}")
         windows = self.windows()
         for name, w in windows[1:]:
             if w.start is None:
@@ -109,15 +111,25 @@ class Split:
         return {name: df.filter(w.mask(time_col)) for name, w in self.windows()}
 
     def check(self, parts: dict[str, pl.DataFrame], time_col: str) -> None:
-        """Verify on the actual data that windows are time-ordered and gapped.
+        """Verify on the actual data that parts sit in their windows, ordered and gapped.
 
-        Raises LeakError if any row of a later part is not at least `min_gap`
-        after every row of an earlier part.
+        Raises LeakError if any row lies outside its own part's window, or if any
+        row of a later part is not at least `min_gap` after every row of an
+        earlier part. Empty parts pass.
         """
         names = [n for n, _ in self.windows()]
         if list(parts) != names:
             raise LeakError(f"expected parts {names}, got {list(parts)}")
         bounds = {n: (p[time_col].min(), p[time_col].max()) for n, p in parts.items() if p.height}
+        for name, w in self.windows():
+            if name not in bounds:
+                continue
+            first, last = bounds[name]
+            if (w.start is not None and first < w.start) or last >= w.end:
+                outside = last if last >= w.end else first
+                raise LeakError(
+                    f"{name} has a row at {outside}, outside its window [{w.start}, {w.end})"
+                )
         present = [n for n in names if n in bounds]
         for earlier, later in zip(present, present[1:], strict=False):
             latest_earlier = bounds[earlier][1]

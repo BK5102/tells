@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 (not tagged yet)
+
+Two stricter checks in `cleanroom.split`, both breaking for callers that relied on the old behavior. `Split.apply` is unchanged, so parts used straight from `apply` still pass.
+
+- Breaking: `Split.check` raises `LeakError` when any row lies outside its own part's window. Before, it compared parts only with each other, so a train row inside the test window could pass if the first test row came late enough.
+- Breaking: `Split` raises `SplitError` for a negative `min_gap`, which used to switch off the minimum-gap check.
+
 ## 0.2.0 (2026-11-17, tag `cleanroom-v0.2`)
 
 New pieces for the sibling projects (forecasting curves, and detecting then explaining faults in time series). Nothing existing was removed or changed in a breaking way; code written for 0.1 runs unchanged.

@@ -42,6 +42,13 @@ def test_gap_smaller_than_minimum_rejected() -> None:
         _split(test=Window(D(2020, 9, 15), D(2021, 1, 1)))
 
 
+def test_negative_min_gap_rejected() -> None:
+    with pytest.raises(SplitError, match="min_gap"):
+        _split(min_gap=timedelta(days=-1))
+    with pytest.raises(SplitError, match="min_gap"):
+        Split.from_dict({**_split().to_dict(), "min_gap_days": -1})
+
+
 def test_only_the_first_window_may_be_open_ended() -> None:
     with pytest.raises(SplitError):
         _split(test=Window(None, D(2021, 1, 1)))
@@ -96,6 +103,40 @@ def test_check_catches_a_leaky_part() -> None:
 def test_check_passes_on_clean_parts() -> None:
     split = _split()
     split.check(split.apply(_frame(), "t"), "t")
+
+
+def _times(*times: datetime) -> pl.DataFrame:
+    return pl.DataFrame({"t": list(times)}, schema={"t": pl.Datetime("us")})
+
+
+@pytest.mark.parametrize(
+    ("part", "rows"),
+    [
+        # Each row keeps the order and the 30-day gap, so only its window gives it away.
+        ("train", {"train": D(2020, 10, 5), "test": D(2020, 12, 1)}),  # inside the test window
+        (
+            "train",
+            {"train": D(2020, 7, 15), "test": D(2020, 10, 1)},
+        ),  # inside the empty valid window
+        ("train", {"train": D(2020, 6, 1), "valid": D(2020, 7, 1)}),  # exactly at train's end
+        ("test", {"train": D(2020, 1, 1), "test": D(2020, 5, 1)}),  # inside the train window
+        ("test", {"train": D(2020, 1, 1), "test": D(2021, 1, 1)}),  # exactly at test's end
+    ],
+)
+def test_check_rejects_rows_outside_their_window(part: str, rows: dict[str, datetime]) -> None:
+    split = _split()
+    parts = {n: _times(rows[n]) if n in rows else _times() for n, _ in split.windows()}
+    with pytest.raises(LeakError, match=f"{part} has a row at .* outside its window"):
+        split.check(parts, "t")
+
+
+def test_check_accepts_rows_at_window_edges_and_empty_parts() -> None:
+    parts = {
+        "train": _times(D(2020, 5, 31, 23, 59)),
+        "valid": _times(),
+        "test": _times(D(2020, 10, 1), D(2020, 12, 31, 23, 59)),
+    }
+    _split().check(parts, "t")
 
 
 def test_split_without_valid() -> None:
